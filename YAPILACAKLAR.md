@@ -10,8 +10,8 @@ kurallari: src/data/eslestirme.ts (strateji sunumu sayfa 8).
 - [ ] Gokce prototipi gezip yorum versin (ekran ekran)
 - [ ] Ilgi alani listesi (Yusuf cikaracak) -> ornek.ts'ye islenecek
 - [x] Kulup oner sureci: oneri -> 5 kisi "Ben de varim" -> ekip kontrolu -> kulup acilir (prototipte)
-- [x] Sifir uyeyle baslangic: kulup uyeleri ilgiden hesaplanir, esik 5, ilgi secen bekleme listesine girer, ana sayfada "x kisi kaldi, davet et" karti
-- [ ] Ilk kulupler ve esik sayisi: prototipte 5 secildi, ekip onaylamali
+- [x] Sifir uyeyle baslangic: kulup uyeleri ilgiden hesaplanir, esik 10 (once 5), ilgi secen bekleme listesine girer, ana sayfada "x kisi kaldi, davet et" karti
+- [x] Ilk kulupler ve esik sayisi: 16 acilis kulubu, esik 10 (Gokce, 28 Kasim 2026)
 - [x] Fotograf: profilde zorunlu (1. adim), profilden degistirilebilir. Gercek yukleme (Supabase storage) veritabaniyla gelecek
 - [ ] Bildirimler ekrani (zil simdilik bos)
 - [ ] Plus'a ozel yeni ozellikler: liste bekleniyor
