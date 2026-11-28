@@ -136,10 +136,10 @@ export function KulupKarti({ kulup, genis }: { kulup: Kulup; genis?: boolean }) 
       <View style={{ flex: genis ? 1 : undefined, gap: 4, padding: genis ? 0 : Bosluk.md }}>
         <Metin style={Yazi.isim} numberOfLines={1}>{kulup.ad}</Metin>
         {acik ? (
-          <Metin style={{ ...Yazi.ikincil, color: Colors.textMuted }}>{sayi} üye · sohbet açık</Metin>
+          <Metin style={{ ...Yazi.ikincil, color: Colors.textMuted }}>Kulüp açıldı · {sayi} üye</Metin>
         ) : (
           <>
-            <Metin style={{ ...Yazi.ikincil, color: Colors.textMuted }}>{sayi} / {kulup.esik} kişi</Metin>
+            <Metin style={{ ...Yazi.ikincil, color: Colors.textMuted }}>{sayi} kişi ilgileniyor · {kulup.esik - sayi} kişi kaldı</Metin>
             <IlerlemeCubugu oran={sayi / kulup.esik} />
           </>
         )}

@@ -1,5 +1,6 @@
 import { ILGI_KATALOGU } from '@/data/ilgi-alanlari';
 import { KATALOG_PLANLARI, type KatalogKategori } from '@/data/katalog-etkinlikleri';
+import { ACILIS_KULUPLERI, type KulupBolumu } from '@/data/kulup-katalogu';
 
 /**
  * PROTOTIP ORNEK VERISI
@@ -250,39 +251,55 @@ export type Kulup = {
   id: string;
   ad: string;
   ilgi: string;
+  /** Kulubun emojisi (fotografi olmayan kulupte gorsel yerine) */
+  simge: string;
+  /** Kulup katalogundaki bolum (Spor & Aktif Yasam vb.) */
+  bolum: KulupBolumu;
   /** Kulubu secenler; esige ulasinca sohbet acilir */
   uyeler: string[];
   esik: number;
   aciklama: string;
-  /** Kulubun ev sahibi (kisi id). Yoksa bir uye gonullu olabilir. */
+  /** Kulubun ev sahibi = gonullu kulup lideri (kisi id). Yoksa bir uye gonullu olabilir. */
   evSahibi?: string;
 };
 
 /**
- * Kulup esigi: bu kadar kisi olunca kulup ve sohbeti acilir.
- * Baslangicta dusuk (5); uye sayisi artinca yukseltilir, sehre gore bolunur.
+ * Kulup esigi: bu kadar kisi ilgilenince kulup aktif olur, sohbeti acilir.
+ * Karar (Gokce, 28 Kasim 2026): 10 kisi.
  */
-export const KULUP_ESIGI = 5;
+export const KULUP_ESIGI = 10;
 
 /** Bir ilgiyi profilinde secen uyeler. Ilgi secmek = o kulubun bekleme listesine girmek. */
 const ilgiyiSecenler = (ilgi: string) => KISILER.filter((k) => k.ilgiler.includes(ilgi)).map((k) => k.id);
 
 /**
- * Tohum kulupler: acilista ekip acar, hepsi "Toplaniyor" durumunda baslar.
- * Uyeleri elle yazilmaz; o ilgiyi secenlerden hesaplanir.
+ * Prototip: ornek kisi sayisi az (10), kulupler bos gorunmesin diye
+ * "ilgilenen" sayisini temsili uyelerle tamamliyoruz. Sayilar temsilidir.
+ * Kulup metnindeki ornek: Tenis 7, Wine 8, AI Club acik, Yelken 4.
  */
-const TOHUM_KULUPLER: Omit<Kulup, 'uyeler' | 'esik'>[] = [
-  { id: 'tenis', ad: 'Tenis Kulübü', ilgi: 'tenis', aciklama: 'Hafta içi iş çıkışı ve hafta sonu sabah maçları.' },
-  { id: 'sergi', ad: 'Sergi Gezenler', ilgi: 'muze-ve-sergi', aciklama: 'Ayda iki sergi, sonrasında sohbet.' },
-  { id: 'kitap', ad: 'Kitap Kulübü', ilgi: 'kitap', evSahibi: 'elif', aciklama: 'Ayın kitabı, ayda bir buluşma.' },
-  { id: 'kosu', ad: 'Koşu Grubu', ilgi: 'kosu', aciklama: 'Pazar sabahları sahilde.' },
-  { id: 'padel', ad: 'Padel Ekibi', ilgi: 'padel', aciklama: 'Dörtlü maçlar, seviye fark etmez.' },
-  { id: 'yemek', ad: 'Şefin Masası', ilgi: 'gastronomi', evSahibi: 'emre', aciklama: 'Ayda bir şefin masasında akşam yemeği.' },
-  { id: 'fotograf', ad: 'Foto Yürüyüşü', ilgi: 'fotograf', aciklama: 'Şehirde fotoğraf yürüyüşleri.' },
-  { id: 'teknoloji', ad: 'Teknoloji Sohbetleri', ilgi: 'teknoloji-urunleri', evSahibi: 'mert', aciklama: 'Ayda bir konu, bir konuşmacı.' },
-];
+const ORNEK_ILGILENEN: Record<string, number> = {
+  tenis: 7, padel: 5, yelken: 4, outdoor: 6, kitap: 11, tiyatro: 3, sergi: 9, wine: 8,
+  whisky: 5, yemek: 10, founders: 6, investors: 4, 'ai-club': 12, leadership: 3, travel: 8, 'board-games': 2,
+};
 
-export const KULUPLER: Kulup[] = TOHUM_KULUPLER.map((k) => ({ ...k, uyeler: ilgiyiSecenler(k.ilgi), esik: KULUP_ESIGI }));
+/** Acilista ekibin actigi kulupler: yalnizca katalogdaki 16 kulup (bkz. data/kulup-katalogu.ts) */
+const EV_SAHIPLERI: Record<string, string> = { kitap: 'elif', yemek: 'emre', 'ai-club': 'mert' };
+
+export const KULUPLER: Kulup[] = ACILIS_KULUPLERI.map((t) => {
+  const gercek = ilgiyiSecenler(t.ilgi);
+  const temsili = Array.from({ length: Math.max(0, (ORNEK_ILGILENEN[t.id] ?? 0) - gercek.length) }, (_, i) => `temsili-${t.id}-${i}`);
+  return {
+    id: t.id,
+    ad: t.ad,
+    ilgi: t.ilgi,
+    simge: t.simge,
+    bolum: t.bolum,
+    aciklama: t.aciklama,
+    evSahibi: EV_SAHIPLERI[t.id],
+    uyeler: [...gercek, ...temsili],
+    esik: KULUP_ESIGI,
+  };
+});
 
 export const kulupBul = (id: string) => KULUPLER.find((k) => k.id === id);
 
@@ -309,13 +326,13 @@ export type KulupFikri = {
 
 export const KULUP_FIKIRLERI: KulupFikri[] = [
   {
-    id: 'fikir-yelken', ad: 'Hafta Sonu Yelkencileri', ilgi: 'yelken', oneren: 'mert', evSahibi: true,
-    aciklama: 'Ayda bir Moda açıklarında günübirlik tekne. Deneyim şart değil.',
+    id: 'fikir-running', ad: 'Running Club', ilgi: 'kosu', oneren: 'mert', evSahibi: true,
+    aciklama: 'Pazar sabahları Caddebostan sahilinde koşu; bahar maratonuna birlikte hazırlanalım.',
     destekciler: ['baris', 'can', 'selin'],
   },
   {
-    id: 'fikir-sarap', ad: 'Şarap ve Peynir Akşamları', ilgi: 'sarap', oneren: 'zeynep', evSahibi: false,
-    aciklama: 'Her ay bir bölge, küçük bir tadım ve sohbet.',
+    id: 'fikir-coffee', ad: 'Coffee Club', ilgi: 'kahve', oneren: 'zeynep', evSahibi: false,
+    aciklama: 'Nitelikli kahve: her ay bir kavurucu, demleme denemeleri ve sohbet.',
     destekciler: ['elif'],
   },
 ];

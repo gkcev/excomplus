@@ -16,6 +16,18 @@ kurallari: src/data/eslestirme.ts (strateji sunumu sayfa 8).
 - [ ] Bildirimler ekrani (zil simdilik bos)
 - [ ] Plus'a ozel yeni ozellikler: liste bekleniyor
 
+## Kulup katalogu (28 Kasim 2026)
+66 kulup fikri: src/data/kulup-katalogu.ts. Acilista yalnizca 16'si gorunur
+(`acilista: true`), kulup 10 kisi olunca aktif olur. Kalan 50 kulup
+veride hazir; acmak icin `acilista: true` yapmak yeterli.
+- [ ] Kulup basina gonullu lider (ev sahibi) bulma sureci
+- [ ] Board Games icin fotograf (simdilik emoji)
+
+## Etkinlik katalogu (28 Kasim 2026)
+2027 Experience Collection'daki 43 etkinlik: src/data/katalog-etkinlikleri.ts.
+Tarih, kontenjan ve konuklar oneri; teyit edilmedi. Gorseller brosurden kesildi.
+- [ ] "Katil" yerine "Ilgileniyorum" (katalog talep olcumu oneriyor)
+
 ## Gercek uygulamaya gecis
 - [ ] Yeni Supabase projesi ac (ExCom'unkinden AYRI)
 - [ ] Davet kodlari tablosu: kod, davet eden, kullanildi mi, hak sayisi

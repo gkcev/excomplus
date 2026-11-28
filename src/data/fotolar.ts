@@ -45,4 +45,10 @@ export const ILGI_GORSELLERI: Record<string, number> = {
   'teknoloji-urunleri': require('@/assets/images/kulupler/teknoloji.jpg'),
   'girisimcilik': require('@/assets/images/kulupler/girisim.jpg'),
   cocuklu: require('@/assets/images/kulupler/cocuklu.jpg'),
+  // Acilis kulupleri icin 2027 deneyim katalogu brosurlerinden (temsili)
+  viski: require('@/assets/images/etkinlik/katalog/kat-cam.jpg'),
+  tiyatro: require('@/assets/images/etkinlik/katalog/kat-tiyatro.jpg'),
+  'yatirim-ve-borsa': require('@/assets/images/etkinlik/katalog/kat-is-panorama.jpg'),
+  'yapay-zeka': require('@/assets/images/etkinlik/katalog/kat-fabrika.jpg'),
+  liderlik: require('@/assets/images/etkinlik/katalog/kat-ceo-yemegi.jpg'),
 };

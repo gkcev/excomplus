@@ -21,6 +21,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Icon, type IconName } from '@/components/icon';
 import { ILGI_GORSELLERI, KISI_FOTOLARI } from '@/data/fotolar';
+import { KULUP_KATALOGU } from '@/data/kulup-katalogu';
 import { AVATAR_PASTELLERI, Bosluk, Colors, icerikOrtala, kartGolgesi, Kose, Marka, Yazi } from '@/constants/theme';
 
 /* ---------- Metin: Outfit, kalinliga gore dogru dosya ---------- */
@@ -142,11 +143,24 @@ export function Avatar({ ad, boyut = 44, id, foto }: { ad: string; boyut?: numbe
   );
 }
 
-/** Kulup / kulup onerisi gorseli: ilgi alaninin fotografi (emoji yok) */
+/**
+ * Kulup / kulup onerisi gorseli: ilgi alaninin fotografi.
+ * Fotografi henuz olmayan ilgide (or. masa oyunlari) kulup katalogundaki emoji.
+ */
 export function KulupGorseli({ ilgi, genislik, yukseklik, kose = Kose.md }: { ilgi: string; genislik: number | '100%'; yukseklik: number; kose?: number }) {
+  const foto = ILGI_GORSELLERI[ilgi];
+  if (!foto) {
+    const simge = KULUP_KATALOGU.find((k) => k.ilgi === ilgi)?.simge ?? '✨';
+    const kisa = typeof yukseklik === 'number' ? yukseklik : 64;
+    return (
+      <View style={{ width: genislik, height: yukseklik, borderRadius: kose, backgroundColor: Marka.seftali, alignItems: 'center', justifyContent: 'center' }}>
+        <Metin style={{ fontSize: Math.round(kisa * 0.42), lineHeight: Math.round(kisa * 0.55) }}>{simge}</Metin>
+      </View>
+    );
+  }
   return (
     <Image
-      source={ILGI_GORSELLERI[ilgi]}
+      source={foto}
       style={{ width: genislik, height: yukseklik, borderRadius: kose, backgroundColor: Marka.seftali }}
       contentFit="cover"
     />
