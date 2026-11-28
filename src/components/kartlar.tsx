@@ -26,7 +26,7 @@ export function PlanKarti({ plan, neden, tur = 'vitrin' }: { plan: Plan; neden?:
   const toplam = plan.katilan.length + (katildim ? 1 : 0);
   const kulupAdi = plan.kulup ? kulupBul(plan.kulup)?.ad : undefined;
   const katilDugmesi = (
-    <Dugme kucuk baslik={katildim ? 'Katılıyorsun' : 'Katıl'} tur={katildim ? 'hafif' : 'turuncu'} ikon={katildim ? 'check' : undefined} onPress={() => planaKatil(plan.id)} />
+    <Dugme kucuk baslik={plan.kategori ? (katildim ? 'İlgileniyorsun' : 'İlgileniyorum') : katildim ? 'Katılıyorsun' : 'Katıl'} tur={katildim ? 'hafif' : 'turuncu'} ikon={katildim ? 'check' : undefined} onPress={() => planaKatil(plan.id)} />
   );
 
   if (tur === 'yan') {
@@ -47,7 +47,8 @@ export function PlanKarti({ plan, neden, tur = 'vitrin' }: { plan: Plan; neden?:
             <Metin style={{ ...Yazi.etiket, color: Colors.accent }} numberOfLines={1}>{neden}</Metin>
           )}
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto', paddingTop: 6 }}>
-            <AvatarYigini adlar={adlar} idler={plan.katilan} toplam={toplam} />
+            {/* Katalog dugmesi ("Ilgileniyorum") genis: dar kartta avatarlar yerine yalnizca dugme */}
+            {plan.kategori ? <View /> : <AvatarYigini adlar={adlar} idler={plan.katilan} toplam={toplam} />}
             {katilDugmesi}
           </View>
         </View>

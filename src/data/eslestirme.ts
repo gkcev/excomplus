@@ -153,7 +153,7 @@ export function kisiOnerileri(ben: Ben, adet = 3, haric: string[] = []): Oneri[]
 export function planNedeni(ben: Ben, p: Plan): string | null {
   const ortak = p.ilgiler.filter((i) => ben.ilgiler.includes(i));
   const tanidik = p.katilan.map(kisiBul).filter((k): k is Kisi => !!k && ben.tanidiklar.includes(k.id));
-  if (tanidik.length) return `${tanidik[0].ad} de katılıyor`;
+  if (tanidik.length) return `${tanidik[0].ad} de ${p.kategori ? 'ilgileniyor' : 'katılıyor'}`;
   if (ortak.length) return `${ilgiAdi(ortak[0])} sevdiğin için`;
   return null;
 }

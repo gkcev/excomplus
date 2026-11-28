@@ -20,6 +20,8 @@ export default function EtkinlikDetay() {
   const sayi = p.katilan.length + (katildim ? 1 : 0);
   const katilanlar = [...p.katilan].sort((a, b) => Number(uye.tanidiklar.includes(b)) - Number(uye.tanidiklar.includes(a)));
   const neden = planNedeni(uye, p);
+  // Katalog etkinligi: talep olculuyor, "Katil" yerine "Ilgileniyorum"
+  const katalog = !!p.kategori;
   const kulup = p.kulup ? kulupBul(p.kulup) : undefined;
   const kulupteyim = !!kulup && kuluplerim.includes(kulup.id);
   const evSahibi = p.evSahibi === 'ben' ? 'Sen' : p.evSahibi ? (kisiBul(p.evSahibi) ? tamAd(kisiBul(p.evSahibi)!) : undefined) : undefined;
@@ -35,9 +37,13 @@ export default function EtkinlikDetay() {
       alt={
         <View style={{ padding: Bosluk.lg, borderTopWidth: 1, borderTopColor: Colors.divider, backgroundColor: Colors.background }}>
           <Dugme
-            baslik={katildim ? 'Katılıyorsun · vazgeç' : sayi >= p.kontenjan ? 'Kontenjan doldu' : 'Katıl'}
+            baslik={
+              katalog
+                ? katildim ? 'İlgileniyorsun · vazgeç' : 'İlgileniyorum'
+                : katildim ? 'Katılıyorsun · vazgeç' : sayi >= p.kontenjan ? 'Kontenjan doldu' : 'Katıl'
+            }
             tur={katildim ? 'cizgili' : 'turuncu'}
-            pasif={!katildim && sayi >= p.kontenjan}
+            pasif={!katalog && !katildim && sayi >= p.kontenjan}
             onPress={katil}
           />
         </View>
@@ -50,7 +56,7 @@ export default function EtkinlikDetay() {
       <View style={{ gap: Bosluk.sm }}>
         <Bilgi ikon="calendar" metin={`${p.gun} · ${p.saat}`} />
         <Bilgi ikon="map-pin" metin={`${p.mekan} · ${p.semt}`} />
-        <Bilgi ikon="users" metin={`${sayi} / ${p.kontenjan} kişi`} />
+        <Bilgi ikon="users" metin={katalog ? `${sayi} kişi ilgileniyor · ${p.kontenjan} kişilik` : `${sayi} / ${p.kontenjan} kişi`} />
       </View>
       {kulup && (
         <Pressable onPress={() => router.push(`/kulup/${kulup.id}`)} style={{ flexDirection: 'row', alignItems: 'center', gap: Bosluk.md, padding: Bosluk.md, borderRadius: Kose.lg, backgroundColor: Marka.seftali }}>
@@ -65,9 +71,16 @@ export default function EtkinlikDetay() {
         </Pressable>
       )}
       <Metin>{p.aciklama}</Metin>
+      {katalog && (
+        <View style={{ padding: Bosluk.md, borderRadius: Kose.lg, backgroundColor: Marka.seftali }}>
+          <Metin style={Yazi.ikincil}>
+            Bu etkinlik planlanıyor{p.donem ? ` (önerilen dönem: ${p.donem})` : ''}. Yeterince kişi ilgilenirse tarih, mekân ve fiyat kesinleşir; ilk sana haber veririz.
+          </Metin>
+        </View>
+      )}
 
       <View style={{ gap: Bosluk.md }}>
-        <Metin style={Yazi.bolumBasligi}>Kimler geliyor</Metin>
+        <Metin style={Yazi.bolumBasligi}>{katalog ? 'Kimler ilgileniyor' : 'Kimler geliyor'}</Metin>
         {katilanlar.map((kid) => {
           const k = kisiBul(kid);
           if (!k) return null;

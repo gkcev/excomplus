@@ -26,7 +26,7 @@ veride hazir; acmak icin `acilista: true` yapmak yeterli.
 ## Etkinlik katalogu (28 Kasim 2026)
 2027 Experience Collection'daki 43 etkinlik: src/data/katalog-etkinlikleri.ts.
 Tarih, kontenjan ve konuklar oneri; teyit edilmedi. Gorseller brosurden kesildi.
-- [ ] "Katil" yerine "Ilgileniyorum" (katalog talep olcumu oneriyor)
+- [x] "Katil" yerine "Ilgileniyorum" (katalog etkinliklerinde talep olcumu)
 
 ## Gercek uygulamaya gecis
 - [ ] Yeni Supabase projesi ac (ExCom'unkinden AYRI)
