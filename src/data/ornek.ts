@@ -1,4 +1,5 @@
 import { ILGI_KATALOGU } from '@/data/ilgi-alanlari';
+import { KATALOG_PLANLARI, type KatalogKategori } from '@/data/katalog-etkinlikleri';
 
 /**
  * PROTOTIP ORNEK VERISI
@@ -157,7 +158,7 @@ export const DAVET_KODLARI: Record<string, string> = {
 export type Plan = {
   id: string;
   baslik: string;
-  tur: 'Küçük plan' | 'Büyük etkinlik' | 'Kulüp buluşması';
+  tur: 'Küçük plan' | 'Büyük etkinlik' | 'Kulüp buluşması' | 'Deneyim';
   gun: string;
   saat: string;
   semt: string;
@@ -173,10 +174,14 @@ export type Plan = {
   kulup?: string;
   /** Bulusmayi koyan ev sahibi (kisi id ya da 'ben') */
   evSahibi?: string;
+  /** 2027 deneyim katalogundan gelenler: bolum adi (Social & Culture vb.) */
+  kategori?: KatalogKategori;
+  /** Katalogdaki onerilen donem: "Mart", "Her ay", "Yil boyu" */
+  donem?: string;
 };
 
 /** Ekibin koydugu hazir planlar (strateji: "plani biz koyuyoruz") */
-export const PLANLAR: Plan[] = [
+const EKIP_PLANLARI: Plan[] = [
   {
     id: 'sergi-turu', baslik: 'Rehberli sergi turu', tur: 'Küçük plan',
     gun: 'Cumartesi', saat: '11.00', semt: 'Tophane', mekan: 'İstanbul Modern',
@@ -235,6 +240,9 @@ export const PLANLAR: Plan[] = [
     ayinEtkinligi: true,
   },
 ];
+
+/** Ekip planlari + 2027 deneyim katalogu (43 etkinlik) */
+export const PLANLAR: Plan[] = [...EKIP_PLANLARI, ...KATALOG_PLANLARI];
 
 export const planBul = (id: string) => PLANLAR.find((p) => p.id === id);
 

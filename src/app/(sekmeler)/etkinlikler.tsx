@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { PlanKarti } from '@/components/kartlar';
-import { Ekran, Kart, Metin } from '@/components/temel';
+import { Cip, Ekran, Kart, Metin } from '@/components/temel';
 import { Bosluk, Colors, Marka, Yazi } from '@/constants/theme';
 import { planNedeni, planPuani } from '@/data/eslestirme';
+import { KATALOG_KATEGORILERI, type KatalogKategori } from '@/data/katalog-etkinlikleri';
 import { kulupBul } from '@/data/ornek';
 import { useOturum } from '@/data/oturum';
 import { Icon } from '@/components/icon';
@@ -41,7 +42,10 @@ export default function Etkinlikler() {
     const t = etkinlikTarihi(p.gun);
     return !!t && ayniGun(t, d);
   });
-  const liste = secili ? gununPlanlari(secili) : hepsi;
+  // Bolum suzgeci: 2027 deneyim katalogunun dort bolumu
+  const [bolum, setBolum] = useState<KatalogKategori | null>(null);
+  const gunListesi = secili ? gununPlanlari(secili) : hepsi;
+  const liste = bolum ? gunListesi.filter((p) => p.kategori === bolum) : gunListesi;
 
   return (
     <Ekran>
@@ -112,6 +116,13 @@ export default function Etkinlikler() {
         </View>
       </Kart>
       )}
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} style={{ marginTop: -Bosluk.sm }}>
+        <Cip metin="Tümü" secili={!bolum} onPress={() => setBolum(null)} />
+        {KATALOG_KATEGORILERI.map((k) => (
+          <Cip key={k} metin={k} secili={bolum === k} onPress={() => setBolum(bolum === k ? null : k)} />
+        ))}
+      </ScrollView>
 
       <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: -Bosluk.sm }}>
         <Metin style={Yazi.bolumBasligi}>
