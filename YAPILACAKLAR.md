@@ -17,9 +17,9 @@ kurallari: src/data/eslestirme.ts (strateji sunumu sayfa 8).
 - [ ] Plus'a ozel yeni ozellikler: liste bekleniyor
 
 ## Kulup katalogu (28 Kasim 2026)
-66 kulup fikri: src/data/kulup-katalogu.ts. Acilista yalnizca 16'si gorunur
-(`acilista: true`), kulup 10 kisi olunca aktif olur. Kalan 50 kulup
-veride hazir; acmak icin `acilista: true` yapmak yeterli.
+66 kulup: src/data/kulup-katalogu.ts. Ilk karar 16 kuluptu;
+kulup 10 kisi olunca aktif olur. 30 Kasim: 66 kulubun hepsi acildi,
+ornek kulup onerileri (Running, Coffee) kaldirildi.
 - [ ] Kulup basina gonullu lider (ev sahibi) bulma sureci
 - [ ] Board Games icin fotograf (simdilik emoji)
 

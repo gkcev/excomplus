@@ -1,6 +1,6 @@
 import { ILGI_KATALOGU } from '@/data/ilgi-alanlari';
 import { KATALOG_PLANLARI, type KatalogKategori } from '@/data/katalog-etkinlikleri';
-import { ACILIS_KULUPLERI, type KulupBolumu } from '@/data/kulup-katalogu';
+import { KULUP_KATALOGU, type KulupBolumu } from '@/data/kulup-katalogu';
 
 /**
  * PROTOTIP ORNEK VERISI
@@ -282,12 +282,15 @@ const ORNEK_ILGILENEN: Record<string, number> = {
   whisky: 5, yemek: 10, founders: 6, investors: 4, 'ai-club': 12, leadership: 3, travel: 8, 'board-games': 2,
 };
 
-/** Acilista ekibin actigi kulupler: yalnizca katalogdaki 16 kulup (bkz. data/kulup-katalogu.ts) */
+/** Ornek sayisi verilmemis kulupte 1-9 arasi sabit temsili sayi (her acilista ayni) */
+const temsiliSayi = (id: string) => ([...id].reduce((t, c) => t + c.charCodeAt(0), 0) % 9) + 1;
+
+/** Kulupler: katalogdaki 66 kulubun hepsi (bkz. data/kulup-katalogu.ts) */
 const EV_SAHIPLERI: Record<string, string> = { kitap: 'elif', yemek: 'emre', 'ai-club': 'mert' };
 
-export const KULUPLER: Kulup[] = ACILIS_KULUPLERI.map((t) => {
+export const KULUPLER: Kulup[] = KULUP_KATALOGU.map((t) => {
   const gercek = ilgiyiSecenler(t.ilgi);
-  const temsili = Array.from({ length: Math.max(0, (ORNEK_ILGILENEN[t.id] ?? 0) - gercek.length) }, (_, i) => `temsili-${t.id}-${i}`);
+  const temsili = Array.from({ length: Math.max(0, (ORNEK_ILGILENEN[t.id] ?? temsiliSayi(t.id)) - gercek.length) }, (_, i) => `temsili-${t.id}-${i}`);
   return {
     id: t.id,
     ad: t.ad,
@@ -324,18 +327,8 @@ export type KulupFikri = {
   destekciler: string[];
 };
 
-export const KULUP_FIKIRLERI: KulupFikri[] = [
-  {
-    id: 'fikir-running', ad: 'Running Club', ilgi: 'kosu', oneren: 'mert', evSahibi: true,
-    aciklama: 'Pazar sabahları Caddebostan sahilinde koşu; bahar maratonuna birlikte hazırlanalım.',
-    destekciler: ['baris', 'can', 'selin'],
-  },
-  {
-    id: 'fikir-coffee', ad: 'Coffee Club', ilgi: 'kahve', oneren: 'zeynep', evSahibi: false,
-    aciklama: 'Nitelikli kahve: her ay bir kavurucu, demleme denemeleri ve sohbet.',
-    destekciler: ['elif'],
-  },
-];
+/** Ornek oneri yok: 66 kulubun hepsi acik; burada yalnizca uyelerin kendi onerileri gorunur */
+export const KULUP_FIKIRLERI: KulupFikri[] = [];
 
 /** Bir fikri destekleyen toplam kisi (oneren dahil) */
 export const fikirSayisi = (f: KulupFikri) => f.destekciler.length + 1;

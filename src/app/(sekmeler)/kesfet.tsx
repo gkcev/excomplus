@@ -7,7 +7,8 @@ import { Avatar, BolumBasligi, Cip, Dugme, Ekran, IlerlemeCubugu, Kart, KulupGor
 import { OrtakNoktaSatiri } from '@/components/ortak-nokta';
 import { Bosluk, Colors, Marka, Yazi } from '@/constants/theme';
 import { kisiOnerileri } from '@/data/eslestirme';
-import { FIKIR_ESIGI, fikirSayisi, ilgiAdi, KULUP_FIKIRLERI, KULUPLER } from '@/data/ornek';
+import { KULUP_BOLUMLERI } from '@/data/kulup-katalogu';
+import { FIKIR_ESIGI, fikirSayisi, KULUP_FIKIRLERI, KULUPLER } from '@/data/ornek';
 import { useOturum } from '@/data/oturum';
 
 /** KESFET: kisiler (nedeniyle) ve tum kulupler */
@@ -60,8 +61,9 @@ export default function Kesfet() {
             <Dugme baslik="Kulüp öner" ikon="plus" tur="turuncu" onPress={() => router.push('/kulup-oner')} />
           </Kart>
 
+          {fikirler.length > 0 && (
           <View style={{ gap: Bosluk.md }}>
-            <BolumBasligi baslik="Önerilen kulüpler" />
+            <BolumBasligi baslik="Üyelerin önerdiği kulüpler" />
             {fikirler.map((f) => {
               const sayi = fikirSayisi(f) + (destekledigimFikirler.includes(f.id) ? 1 : 0);
               return (
@@ -79,6 +81,7 @@ export default function Kesfet() {
               );
             })}
           </View>
+          )}
 
           <View style={{ gap: Bosluk.md }}>
             <BolumBasligi baslik="İlgi alanlarına göre" />
@@ -86,17 +89,23 @@ export default function Kesfet() {
               <KulupKarti key={k.id} kulup={k} genis />
             ))}
           </View>
-          <View style={{ gap: Bosluk.md }}>
-            <BolumBasligi baslik="Diğer kulüpler" />
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: Bosluk.md, paddingBottom: 12, paddingHorizontal: 2 }}>
-              {digerleri.map((k) => (
-                <KulupKarti key={k.id} kulup={k} />
-              ))}
-            </ScrollView>
-            <Metin style={{ ...Yazi.ikincil, color: Colors.textMuted }}>
-              Aynı ilgiyi seçenler yeterli sayıya ulaşınca kulüp ve sohbeti açılır. {ilgiAdi(digerleri[0]?.ilgi ?? '')} gibi kulüplere katılmak için ilgi alanı eklemen yeter.
-            </Metin>
-          </View>
+          {KULUP_BOLUMLERI.map((bolum) => {
+            const liste = digerleri.filter((k) => k.bolum === bolum);
+            if (liste.length === 0) return null;
+            return (
+              <View key={bolum} style={{ gap: Bosluk.md }}>
+                <BolumBasligi baslik={bolum} />
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: Bosluk.md, paddingBottom: 12, paddingHorizontal: 2 }}>
+                  {liste.map((k) => (
+                    <KulupKarti key={k.id} kulup={k} />
+                  ))}
+                </ScrollView>
+              </View>
+            );
+          })}
+          <Metin style={{ ...Yazi.ikincil, color: Colors.textMuted }}>
+            {KULUPLER.length} kulüp var. Aynı ilgiyi seçenler 10 kişiye ulaşınca kulüp ve sohbeti açılır; katılmak için ilgi alanı eklemen yeter.
+          </Metin>
         </View>
       )}
     </Ekran>
